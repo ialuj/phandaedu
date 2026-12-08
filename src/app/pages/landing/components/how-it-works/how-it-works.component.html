@@ -1,0 +1,51 @@
+<section
+  id="como-funciona"
+  class="py-20 px-6 md:px-12 bg-white w-full overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Cabeçalho -->
+    <div class="text-center mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">
+        Como Funciona
+      </h2>
+    </div>
+
+    <!-- Container dos Passos -->
+    <div class="relative">
+      <!-- Linha Tracejada (Visível apenas em Tablet/Desktop) -->
+      <div
+        class="hidden md:block absolute top-10 left-[16%] right-[16%] h-0 border-t-2 border-dashed border-[#E8B4A2] z-0"
+      ></div>
+
+      <!-- Grid dos Passos -->
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 relative z-10"
+      >
+        @for (step of steps; track step.numero; let i = $index) {
+        <div class="flex flex-col items-center text-center">
+          <!-- Número -->
+          <div
+            class="w-20 h-20 rounded-2xl bg-[#FBECE7] border border-[#F0C4B4] flex items-center justify-center mb-6 shadow-sm"
+          >
+            <span class="text-3xl font-bold text-[#D9653B]">{{
+              step.numero
+            }}</span>
+          </div>
+
+          <!-- Título -->
+          <h3 class="text-xl font-bold text-gray-900 mb-3">
+            {{ step.titulo }}
+          </h3>
+
+          <!-- Descrição -->
+          <p
+            class="text-gray-600 text-sm md:text-base leading-relaxed max-w-xs mx-auto"
+          >
+            {{ step.descricao }}
+          </p>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

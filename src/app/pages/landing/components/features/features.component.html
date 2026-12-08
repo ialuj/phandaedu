@@ -1,0 +1,144 @@
+<section id="funcionalidades" class="py-20 px-6 md:px-12 bg-[#F8F6F0] w-full">
+  <div class="max-w-7xl mx-auto">
+    <!-- Cabeçalho da Secção -->
+    <div class="text-center mb-16 max-w-2xl mx-auto">
+      <h2
+        class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight"
+      >
+        Tudo o que a sua escola precisa
+      </h2>
+      <p class="text-lg text-gray-600">
+        Uma plataforma completa, pensada para a realidade das escolas
+        moçambicanas.
+      </p>
+    </div>
+
+    <!-- Grid de Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      @for (feature of features; track feature.titulo) {
+      <div
+        [class]="
+          feature.bgColor +
+          ' p-8 md:p-10 rounded-3xl border border-black/5 hover:shadow-lg transition-all duration-300 group'
+        "
+      >
+        <!-- Ícone -->
+        <div
+          class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform"
+        >
+          <!-- Ícone: Globe -->
+          @if (feature.icone === 'globe') {
+          <svg
+            class="w-6 h-6"
+            [class]="feature.textColor"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+            ></path>
+          </svg>
+          }
+          <!-- Ícone: Users -->
+          @if (feature.icone === 'users') {
+          <svg
+            class="w-6 h-6"
+            [class]="feature.textColor"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+            ></path>
+          </svg>
+          }
+          <!-- Ícone: Document -->
+          @if (feature.icone === 'document') {
+          <svg
+            class="w-6 h-6"
+            [class]="feature.textColor"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            ></path>
+          </svg>
+          }
+          <!-- Ícone: Credit Card -->
+          @if (feature.icone === 'credit-card') {
+          <svg
+            class="w-6 h-6"
+            [class]="feature.textColor"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+            ></path>
+          </svg>
+          }
+          <!-- Ícone: Book -->
+          @if (feature.icone === 'book') {
+          <svg
+            class="w-6 h-6"
+            [class]="feature.textColor"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            ></path>
+          </svg>
+          }
+          <!-- Ícone: Bell -->
+          @if (feature.icone === 'bell') {
+          <svg
+            class="w-6 h-6"
+            [class]="feature.textColor"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            ></path>
+          </svg>
+          }
+        </div>
+
+        <!-- Texto -->
+        <h3 class="text-xl font-bold text-gray-900 mb-2">
+          {{ feature.titulo }}
+        </h3>
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+          {{ feature.descricao }}
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+</section>

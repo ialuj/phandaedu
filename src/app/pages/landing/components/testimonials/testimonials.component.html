@@ -1,0 +1,51 @@
+<section class="py-20 px-6 md:px-12 bg-white w-full">
+  <div class="max-w-7xl mx-auto">
+    <!-- Cabeçalho -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">
+        O que dizem as nossas escolas
+      </h2>
+    </div>
+
+    <!-- Grid de Testemunhos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      @for (testimonial of testimonials; track testimonial.nome) {
+      <div
+        class="bg-[#F3F0E6] p-8 rounded-3xl border border-black/5 flex flex-col justify-between h-full hover:shadow-lg transition-shadow duration-300"
+      >
+        <!-- Citação -->
+        <p
+          class="text-gray-700 italic text-sm md:text-base leading-relaxed mb-8"
+        >
+          "{{ testimonial.citacao }}"
+        </p>
+
+        <!-- Autor -->
+        <div class="flex items-center gap-4">
+          <!-- Avatar com Iniciais -->
+          <div
+            [class]="
+              testimonial.corAvatar +
+              ' w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0'
+            "
+          >
+            <span [class]="'text-sm font-bold ' + testimonial.corTexto">{{
+              testimonial.iniciais
+            }}</span>
+          </div>
+
+          <!-- Nome e Cargo -->
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-gray-900">
+              {{ testimonial.nome }}
+            </p>
+            <p class="text-xs text-gray-500 leading-tight">
+              {{ testimonial.cargo }}
+            </p>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,261 @@
+<section
+  class="relative w-full min-h-[90vh] flex items-center bg-gradient-to-br from-[#F8F6F0] via-[#F8F6F0] to-orange-100/50 overflow-hidden"
+>
+  <!-- Container Principal -->
+  <div
+    class="max-w-7xl mx-auto px-6 md:px-12 py-12 lg:py-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-8 w-full z-10"
+  >
+    <!-- COLUNA ESQUERDA: Texto e Botões -->
+    <div class="w-full lg:w-1/2 flex flex-col items-start gap-6">
+      <!-- Badge Superior -->
+      <div
+        class="inline-flex items-center gap-2 bg-orange-100/80 border border-orange-200 text-[#D9653B] px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+          ></path>
+        </svg>
+        Plataforma SaaS para Escolas
+      </div>
+
+      <!-- Título Principal -->
+      <h1
+        class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[1.1] tracking-tight"
+      >
+        A escola do futuro, <br class="hidden md:block" />
+        hoje.
+      </h1>
+
+      <!-- Subtítulo em Itálico -->
+      <p class="text-xl md:text-2xl text-gray-500 italic font-light">
+        The school of tomorrow, today.
+      </p>
+
+      <!-- Descrição -->
+      <p class="text-lg text-gray-600 max-w-lg leading-relaxed">
+        PhandaEdu gives every school in Mozambique the tools to manage students,
+        teachers, grades, and finances — all in one place, on your own
+        subdomain.
+      </p>
+
+      <!-- Botões de Ação -->
+      <div class="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
+        <!-- Botão Primário -->
+        <button
+          (click)="solicitarDemo()"
+          class="group bg-[#D9653B] text-white px-8 py-3.5 rounded-full font-semibold hover:bg-[#C25630] transition-all duration-300 shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2"
+        >
+          Solicitar Demo
+          <svg
+            class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Botão Secundário -->
+        <button
+          class="border-2 border-[#D9653B] text-[#D9653B] px-8 py-3.5 rounded-full font-semibold hover:bg-orange-50 transition-all duration-300 flex items-center justify-center"
+        >
+          Ver Como Funciona
+        </button>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA: Mockup do Dashboard -->
+    <div class="w-full lg:w-1/2 relative">
+      <!-- Efeito de Sombra/Glow atrás do mockup -->
+      <div
+        class="absolute inset-0 bg-gradient-to-tr from-orange-400/20 to-yellow-200/20 blur-3xl rounded-full transform scale-90"
+      ></div>
+
+      <!-- Janela do Browser Mockup -->
+      <div
+        class="relative bg-white rounded-2xl shadow-2xl border border-gray-200/60 overflow-hidden"
+      >
+        <!-- Barra do Browser (Topo) -->
+        <div
+          class="bg-[#F3F0E6] px-4 py-3 flex items-center gap-3 border-b border-gray-200/60"
+        >
+          <!-- Botões Mac -->
+          <div class="flex gap-1.5">
+            <div class="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
+            <div class="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
+            <div class="w-3 h-3 rounded-full bg-[#27C93F]"></div>
+          </div>
+          <!-- URL Bar -->
+          <div
+            class="flex-1 bg-white/60 rounded-md px-4 py-1.5 text-xs text-gray-500 text-center font-mono border border-gray-200/50"
+          >
+            externatoka vanezo.phandaedu.com
+          </div>
+        </div>
+
+        <!-- Conteúdo do Dashboard (Mockup) -->
+        <div class="p-6 md:p-8 bg-[#FAF9F6]">
+          <div
+            class="text-xs font-bold text-gray-500 tracking-wider mb-6 uppercase"
+          >
+            Dashboard — Ano Lectivo 2026
+          </div>
+
+          <!-- Grid de Estatísticas Rápidas -->
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <!-- Card 1 -->
+            <div
+              class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-medium text-gray-500">Alunos</span>
+                <span class="text-orange-500 text-lg">👥</span>
+              </div>
+              <div class="text-2xl font-bold text-[#D9653B]">1.247</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-medium text-gray-500"
+                  >Professores</span
+                >
+                <span class="text-[#1A4A4B] text-lg">📚</span>
+              </div>
+              <div class="text-2xl font-bold text-[#1A4A4B]">89</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+              class="bg-green-50/50 p-4 rounded-xl border border-green-100 shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-medium text-gray-500"
+                  >Taxa de Pagamento</span
+                >
+                <span class="text-green-600 text-lg">📈</span>
+              </div>
+              <div class="text-2xl font-bold text-green-600">94%</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+              class="bg-orange-50/50 p-4 rounded-xl border border-orange-100 shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-medium text-gray-500"
+                  >Turmas Activas</span
+                >
+                <span class="text-orange-500 text-lg">🏫</span>
+              </div>
+              <div class="text-2xl font-bold text-[#D9653B]">42</div>
+            </div>
+          </div>
+
+          <!-- Gráfico de Barras Simulado -->
+          <div
+            class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm mb-6"
+          >
+            <div class="text-xs font-medium text-gray-500 mb-4">
+              Matrículas por Mês
+            </div>
+            <div class="flex items-end justify-between h-24 gap-1">
+              <!-- Barras simuladas com diferentes alturas -->
+              <div
+                class="w-full bg-[#E88C6A] rounded-t-sm"
+                style="height: 40%"
+              ></div>
+              <div
+                class="w-full bg-[#D9653B] rounded-t-sm"
+                style="height: 60%"
+              ></div>
+              <div
+                class="w-full bg-[#E88C6A] rounded-t-sm"
+                style="height: 30%"
+              ></div>
+              <div
+                class="w-full bg-[#D9653B] rounded-t-sm"
+                style="height: 80%"
+              ></div>
+              <div
+                class="w-full bg-[#E88C6A] rounded-t-sm"
+                style="height: 50%"
+              ></div>
+              <div
+                class="w-full bg-[#D9653B] rounded-t-sm"
+                style="height: 90%"
+              ></div>
+              <div
+                class="w-full bg-[#E88C6A] rounded-t-sm"
+                style="height: 70%"
+              ></div>
+              <div
+                class="w-full bg-[#D9653B] rounded-t-sm"
+                style="height: 100%"
+              ></div>
+              <div
+                class="w-full bg-[#E88C6A] rounded-t-sm"
+                style="height: 60%"
+              ></div>
+              <div
+                class="w-full bg-[#D9653B] rounded-t-sm"
+                style="height: 75%"
+              ></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-gray-400 mt-2">
+              <span>Jan</span>
+              <span>Dez</span>
+            </div>
+          </div>
+
+          <!-- Lista de Atividade Recente -->
+          <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+            <div class="text-xs font-medium text-gray-500 mb-3">
+              Actividade Recente
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-gray-700"
+                  >Nova matrícula: Ana Machava — 10ª Classe</span
+                >
+                <span class="text-gray-400">2 min</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-gray-700"
+                  >Pagamento recebido: João Sitoe — 850 MT</span
+                >
+                <span class="text-gray-400">15 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badge Flutuante "Sistema Online" -->
+      <div
+        class="absolute -bottom-4 left-4 md:-bottom-6 md:left-8 bg-white px-4 py-2 rounded-full shadow-xl border border-gray-100 flex items-center gap-2"
+      >
+        <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
+        <span class="text-xs font-bold text-gray-700">Sistema online</span>
+      </div>
+    </div>
+  </div>
+</section>

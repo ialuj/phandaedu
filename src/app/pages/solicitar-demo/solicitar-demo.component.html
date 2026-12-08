@@ -1,0 +1,290 @@
+<!-- Assumindo que o Header está disponível globalmente ou importado -->
+<!-- <app-header></app-header> -->
+
+<main class="min-h-screen bg-[#F8F6F0] py-12 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto">
+    <!-- Botão Voltar -->
+    <a
+      routerLink="/"
+      class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#D9653B] transition-colors mb-8"
+    >
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M10 19l-7-7m0 0l7-7m-7 7h18"
+        ></path>
+      </svg>
+      Voltar ao inicio
+    </a>
+
+    <!-- Grelha Principal: Formulário + Info -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <!-- COLUNA ESQUERDA: Formulário -->
+      <div class="lg:col-span-2">
+        <!-- Cabeçalho -->
+        <div class="mb-8">
+          <span
+            class="inline-flex items-center gap-2 bg-orange-100/80 text-[#D9653B] px-4 py-1.5 rounded-full text-xs font-semibold mb-4"
+          >
+            ✉️ Solicitar Demo
+          </span>
+          <h1
+            class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight"
+          >
+            Veja o PhandaEdu em acção
+          </h1>
+          <p class="text-gray-600 text-lg max-w-xl">
+            Preencha o formulário e a nossa equipa entrará em contacto em menos
+            de 24 horas para agendar uma demonstração personalizada para a sua
+            escola.
+          </p>
+        </div>
+
+        <!-- Card do Formulário -->
+        <div
+          class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100"
+        >
+          <!-- Mensagem de Sucesso -->
+          @if (submetido) {
+          <div
+            class="bg-green-50 border border-green-200 text-green-800 p-6 rounded-2xl text-center"
+          >
+            <h3 class="text-xl font-bold mb-2">
+              Pedido enviado com sucesso! 🎉
+            </h3>
+            <p>Entraremos em contacto consigo em breve.</p>
+            <button
+              (click)="submetido = false"
+              class="mt-4 text-sm text-green-700 underline"
+            >
+              Enviar outro pedido
+            </button>
+          </div>
+          } @else {
+          <form
+            [formGroup]="demoForm"
+            (ngSubmit)="onSubmit()"
+            class="flex flex-col gap-6"
+          >
+            <!-- Nome da Escola -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Nome da escola <span class="text-[#D9653B]">*</span>
+              </label>
+              <input
+                type="text"
+                formControlName="nomeEscola"
+                placeholder="Ex: Colégio Bom Jesus"
+                class="w-full px-4 py-3 rounded-xl bg-[#F8F6F0] border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D9653B]/50 focus:border-[#D9653B] transition-all"
+                [class.border-red-400]="
+                  demoForm.get('nomeEscola')?.invalid &&
+                  demoForm.get('nomeEscola')?.touched
+                "
+              />
+              @if (demoForm.get('nomeEscola')?.invalid &&
+              demoForm.get('nomeEscola')?.touched) {
+              <p class="text-red-500 text-xs mt-1">
+                O nome da escola é obrigatório.
+              </p>
+              }
+            </div>
+
+            <!-- Grid de Email e Telefone -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  Email do director <span class="text-[#D9653B]">*</span>
+                </label>
+                <input
+                  type="email"
+                  formControlName="emailDirector"
+                  placeholder="director@escola.co.mz"
+                  class="w-full px-4 py-3 rounded-xl bg-[#F8F6F0] border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D9653B]/50 focus:border-[#D9653B] transition-all"
+                  [class.border-red-400]="
+                    demoForm.get('emailDirector')?.invalid &&
+                    demoForm.get('emailDirector')?.touched
+                  "
+                />
+                @if (demoForm.get('emailDirector')?.invalid &&
+                demoForm.get('emailDirector')?.touched) {
+                <p class="text-red-500 text-xs mt-1">Insira um email válido.</p>
+                }
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  Telefone / WhatsApp <span class="text-[#D9653B]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  formControlName="telefone"
+                  placeholder="+258 84 000 0000"
+                  class="w-full px-4 py-3 rounded-xl bg-[#F8F6F0] border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D9653B]/50 focus:border-[#D9653B] transition-all"
+                  [class.border-red-400]="
+                    demoForm.get('telefone')?.invalid &&
+                    demoForm.get('telefone')?.touched
+                  "
+                />
+                @if (demoForm.get('telefone')?.invalid &&
+                demoForm.get('telefone')?.touched) {
+                <p class="text-red-500 text-xs mt-1">
+                  O telefone é obrigatório.
+                </p>
+                }
+              </div>
+            </div>
+
+            <!-- Número de Alunos -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Número aproximado de alunos
+                <span class="text-[#D9653B]">*</span>
+              </label>
+              <select
+                formControlName="numeroAlunos"
+                class="w-full px-4 py-3 rounded-xl bg-[#F8F6F0] border border-gray-200 text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D9653B]/50 focus:border-[#D9653B] transition-all appearance-none"
+                [class.border-red-400]="
+                  demoForm.get('numeroAlunos')?.invalid &&
+                  demoForm.get('numeroAlunos')?.touched
+                "
+              >
+                <option value="" disabled selected>Seleccione uma opção</option>
+                <option value="menos-100">Menos de 100</option>
+                <option value="100-500">Entre 100 e 500</option>
+                <option value="500-1000">Entre 500 e 1000</option>
+                <option value="mais-1000">Mais de 1000</option>
+              </select>
+              @if (demoForm.get('numeroAlunos')?.invalid &&
+              demoForm.get('numeroAlunos')?.touched) {
+              <p class="text-red-500 text-xs mt-1">
+                Seleccione o número de alunos.
+              </p>
+              }
+            </div>
+
+            <!-- Mensagem -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Mensagem (opcional)
+              </label>
+              <textarea
+                formControlName="mensagem"
+                rows="4"
+                placeholder="Conte-nos um pouco sobre a sua escola e o que procura..."
+                class="w-full px-4 py-3 rounded-xl bg-[#F8F6F0] border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D9653B]/50 focus:border-[#D9653B] transition-all resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Botão Submeter -->
+            <button
+              type="submit"
+              class="w-full bg-[#D9653B] text-white font-bold text-lg py-4 rounded-xl mt-2 hover:bg-[#C25630] transition-all duration-300 shadow-lg shadow-orange-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
+              [disabled]="demoForm.invalid"
+            >
+              Enviar Pedido de Demo
+            </button>
+
+            <p class="text-center text-xs text-gray-500 mt-2">
+              Sem compromisso. Os seus dados estão seguros connosco.
+            </p>
+          </form>
+          }
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: Informação de Apoio -->
+      <div class="lg:col-span-1 flex flex-col gap-6">
+        <!-- Card: O que acontece a seguir -->
+        <div class="bg-[#F3F0E6] p-8 rounded-3xl border border-black/5">
+          <h2 class="text-lg font-bold text-gray-900 mb-6">
+            O que acontece a seguir?
+          </h2>
+
+          <div class="space-y-6">
+            <!-- Passo 1 -->
+            <div class="flex gap-4">
+              <div
+                class="w-8 h-8 rounded-lg bg-[#FBECE7] text-[#D9653B] flex items-center justify-center text-xs font-bold flex-shrink-0"
+              >
+                01
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">
+                  Confirmação por email
+                </h3>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Receberá um email de confirmação imediatamente após o envio.
+                </p>
+              </div>
+            </div>
+            <!-- Passo 2 -->
+            <div class="flex gap-4">
+              <div
+                class="w-8 h-8 rounded-lg bg-[#FBECE7] text-[#D9653B] flex items-center justify-center text-xs font-bold flex-shrink-0"
+              >
+                02
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">Contacto em 24h</h3>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  A nossa equipa entrará em contacto para agendar a
+                  demonstração.
+                </p>
+              </div>
+            </div>
+            <!-- Passo 3 -->
+            <div class="flex gap-4">
+              <div
+                class="w-8 h-8 rounded-lg bg-[#FBECE7] text-[#D9653B] flex items-center justify-center text-xs font-bold flex-shrink-0"
+              >
+                03
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-gray-900">
+                  Demo personalizada
+                </h3>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Mostramos o PhandaEdu configurado para o perfil da sua escola.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Porquê o PhandaEdu? -->
+        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+          <h2 class="text-lg font-bold text-gray-900 mb-6">
+            Porquê o PhandaEdu?
+          </h2>
+
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li class="flex items-start gap-3">
+              <span class="text-green-500 mt-0.5">✔</span>
+              Subdomínio próprio para a sua escola
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-500 mt-0.5">✔</span>
+              Configuração em menos de 24 horas
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-500 mt-0.5">✔</span>
+              Suporte em português
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-500 mt-0.5">✔</span>
+              Sem custos de instalação
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- <app-footer></app-footer> -->
