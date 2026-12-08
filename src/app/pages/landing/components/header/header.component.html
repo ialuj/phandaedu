@@ -1,29 +1,44 @@
 <nav
-  class="flex items-center justify-between px-6 py-4 md:px-12 bg-brand-bg/80 backdrop-blur-md sticky top-0 z-50"
+  class="w-full bg-[#F8F6F0]/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200/50"
 >
-  <!-- Logo -->
-  <div class="flex items-center gap-2">
-    <img src="logo.png" class="h-8" />
-  </div>
-
-  <!-- Links (Visível em Tablet/Desktop) -->
   <div
-    class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600"
+    class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-12 h-20"
   >
-    <a href="#funcionalidades" class="hover:text-brand-orange transition"
-      >Funcionalidades</a
-    >
-    <a href="#como-funciona" class="hover:text-brand-orange transition"
-      >Como Funciona</a
-    >
-    <a href="#precos" class="hover:text-brand-orange transition">Preços</a>
-    <a href="#sobre" class="hover:text-brand-orange transition">Sobre</a>
-  </div>
+    <!-- 1. LOGO (Esquerda) -->
+    <a routerLink="/" class="flex items-center gap-3">
+      <img
+        src="logo.png"
+        alt="PhandaEdu Logo"
+        class="h-10 w-auto object-contain"
+      />
+      <!-- Se quiser usar o texto em vez da imagem: -->
+      <!-- <span class="text-2xl font-bold text-gray-900">Phanda<span class="text-[#D9653B]">Edu</span></span> -->
+    </a>
 
-  <!-- Botão CTA -->
-  <button
-    class="hidden md:block bg-brand-orange text-white px-6 py-2 rounded-full font-medium hover:bg-orange-700 transition"
-  >
-    Solicitar Demo
-  </button>
+    <!-- 2. LINKS DE NAVEGAÇÃO (Centro) -->
+    <div
+      class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600"
+    >
+      <a href="#funcionalidades" class="hover:text-[#D9653B] transition-colors"
+        >Funcionalidades</a
+      >
+      <a href="#como-funciona" class="hover:text-[#D9653B] transition-colors"
+        >Como Funciona</a
+      >
+      <a href="#precos" class="hover:text-[#D9653B] transition-colors"
+        >Preços</a
+      >
+      <a href="#sobre" class="hover:text-[#D9653B] transition-colors">Sobre</a>
+    </div>
+
+    <!-- 3. BOTÃO CTA (Direita) -->
+    <div class="flex items-center">
+      <a
+        routerLink="/solicitar-demo"
+        class="bg-[#D9653B] text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-[#C25630] transition-all duration-300 shadow-md shadow-orange-500/20"
+      >
+        Solicitar Demo
+      </a>
+    </div>
+  </div>
 </nav>
