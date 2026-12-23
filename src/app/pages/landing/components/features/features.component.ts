@@ -21,7 +21,7 @@ export class FeaturesComponent {
     {
       titulo: 'Subdomínios Multi-tenant',
       descricao:
-        'Cada escola tem o seu próprio URL — escola.phandaedu.com — com dados completamente isolados.',
+        'Cada escola tem o seu próprio URL — escola.phandtechsolutions.com — com dados completamente isolados.',
       icone: 'globe',
       bgColor: 'bg-[#F3E8E2]',
       textColor: 'text-[#D9653B]',

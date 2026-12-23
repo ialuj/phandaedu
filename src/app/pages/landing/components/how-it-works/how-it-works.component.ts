@@ -20,7 +20,7 @@ export class HowItWorksComponent {
       numero: '01',
       titulo: 'Criamos o seu subdomínio',
       descricao:
-        'A sua escola fica online em minutos com o endereço escola.phandaedu.com.',
+        'A sua escola fica online em minutos com o endereço escola.phandtechsolutions.com.',
     },
     {
       numero: '02',
