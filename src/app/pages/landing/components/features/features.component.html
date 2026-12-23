@@ -1,32 +1,41 @@
-<section id="funcionalidades" class="py-20 px-6 md:px-12 bg-[#F8F6F0] w-full">
+<section
+  id="funcionalidades"
+  class="py-16 sm:py-24 px-5 sm:px-6 md:px-12 bg-brand-bg w-full"
+>
   <div class="max-w-7xl mx-auto">
     <!-- Cabeçalho da Secção -->
-    <div class="text-center mb-16 max-w-2xl mx-auto">
+    <div class="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
+      <span
+        class="inline-block bg-brand-orange-soft text-brand-orange text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4"
+      >
+        Funcionalidades
+      </span>
       <h2
-        class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight"
+        class="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-dark mb-4 tracking-tight"
       >
         Tudo o que a sua escola precisa
       </h2>
-      <p class="text-lg text-gray-600">
+      <p class="text-base sm:text-lg text-brand-dark/70 leading-relaxed">
         Uma plataforma completa, pensada para a realidade das escolas
         moçambicanas.
       </p>
     </div>
 
     <!-- Grid de Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-7"
+    >
       @for (feature of features; track feature.titulo) {
       <div
         [class]="
           feature.bgColor +
-          ' p-8 md:p-10 rounded-3xl border border-black/5 hover:shadow-lg transition-all duration-300 group'
+          ' p-6 sm:p-8 rounded-3xl border border-brand-dark/5 hover:border-brand-orange/30 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-dark/5 transition-all duration-300 group flex flex-col'
         "
       >
         <!-- Ícone -->
         <div
-          class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform"
+          class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300"
         >
-          <!-- Ícone: Globe -->
           @if (feature.icone === 'globe') {
           <svg
             class="w-6 h-6"
@@ -42,9 +51,7 @@
               d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
             ></path>
           </svg>
-          }
-          <!-- Ícone: Users -->
-          @if (feature.icone === 'users') {
+          } @if (feature.icone === 'users') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -59,9 +66,7 @@
               d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
             ></path>
           </svg>
-          }
-          <!-- Ícone: Document -->
-          @if (feature.icone === 'document') {
+          } @if (feature.icone === 'document') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -76,9 +81,7 @@
               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             ></path>
           </svg>
-          }
-          <!-- Ícone: Credit Card -->
-          @if (feature.icone === 'credit-card') {
+          } @if (feature.icone === 'credit-card') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -93,9 +96,7 @@
               d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
             ></path>
           </svg>
-          }
-          <!-- Ícone: Book -->
-          @if (feature.icone === 'book') {
+          } @if (feature.icone === 'book') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -110,9 +111,7 @@
               d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
             ></path>
           </svg>
-          }
-          <!-- Ícone: Bell -->
-          @if (feature.icone === 'bell') {
+          } @if (feature.icone === 'bell') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -127,9 +126,7 @@
               d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
             ></path>
           </svg>
-          }
-          <!-- NOVO Ícone: Check Circle (Presenças) -->
-          @if (feature.icone === 'check-circle') {
+          } @if (feature.icone === 'check-circle') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -144,9 +141,7 @@
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
             ></path>
           </svg>
-          }
-          <!-- NOVO Ícone: Video (Aulas Online) -->
-          @if (feature.icone === 'video') {
+          } @if (feature.icone === 'video') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -161,9 +156,7 @@
               d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
             ></path>
           </svg>
-          }
-          <!-- NOVO Ícone: Sparkles (Suporte a IA) -->
-          @if (feature.icone === 'sparkles') {
+          } @if (feature.icone === 'sparkles') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -178,9 +171,7 @@
               d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
             ></path>
           </svg>
-          }
-          <!-- NOVO Ícone: Chart Bar (Relatórios e Dashboards) -->
-          @if (feature.icone === 'chart-bar') {
+          } @if (feature.icone === 'chart-bar') {
           <svg
             class="w-6 h-6"
             [class]="feature.textColor"
@@ -199,10 +190,12 @@
         </div>
 
         <!-- Texto -->
-        <h3 class="text-xl font-bold text-gray-900 mb-2">
+        <h3
+          class="text-lg sm:text-xl font-bold text-brand-dark mb-2 group-hover:text-brand-orange transition-colors"
+        >
           {{ feature.titulo }}
         </h3>
-        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+        <p class="text-brand-dark/70 text-sm sm:text-base leading-relaxed">
           {{ feature.descricao }}
         </p>
       </div>

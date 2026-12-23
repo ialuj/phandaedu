@@ -1,44 +1,126 @@
 <nav
-  class="w-full bg-[#F8F6F0]/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200/50"
+  class="w-full bg-brand-bg/90 backdrop-blur-md sticky top-0 z-50 border-b border-brand-dark/10 transition-all"
 >
   <div
-    class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-12 h-20"
+    class="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-6 md:px-12 h-20"
   >
-    <!-- 1. LOGO (Esquerda) -->
-    <a routerLink="/" class="flex items-center gap-3">
+    <!-- 1. LOGO -->
+    <a
+      routerLink="/"
+      (click)="closeMenu()"
+      class="flex items-center gap-3 shrink-0"
+    >
       <img
         src="logo.png"
         alt="PhandaEdu Logo"
-        class="h-10 w-auto object-contain"
+        class="h-9 sm:h-10 w-auto object-contain"
       />
-      <!-- Se quiser usar o texto em vez da imagem: -->
-      <!-- <span class="text-2xl font-bold text-gray-900">Phanda<span class="text-[#D9653B]">Edu</span></span> -->
     </a>
 
-    <!-- 2. LINKS DE NAVEGAÇÃO (Centro) -->
+    <!-- 2. LINKS DESKTOP -->
     <div
-      class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600"
+      class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-dark/80"
     >
-      <a href="#funcionalidades" class="hover:text-[#D9653B] transition-colors"
-        >Funcionalidades</a
+      <a
+        href="#funcionalidades"
+        class="hover:text-brand-orange transition-colors"
       >
-      <a href="#como-funciona" class="hover:text-[#D9653B] transition-colors"
-        >Como Funciona</a
+        Funcionalidades
+      </a>
+      <a
+        href="#como-funciona"
+        class="hover:text-brand-orange transition-colors"
       >
-      <a href="#precos" class="hover:text-[#D9653B] transition-colors"
-        >Preços</a
-      >
-      <a href="#sobre" class="hover:text-[#D9653B] transition-colors">Sobre</a>
+        Como Funciona
+      </a>
+      <a href="#precos" class="hover:text-brand-orange transition-colors">
+        Preços
+      </a>
+      <a href="#sobre" class="hover:text-brand-orange transition-colors">
+        Sobre
+      </a>
     </div>
 
-    <!-- 3. BOTÃO CTA (Direita) -->
-    <div class="flex items-center">
+    <!-- 3. CTA + BOTÃO HAMBÚRGUER (MOBILE) -->
+    <div class="flex items-center gap-3">
       <a
         routerLink="/solicitar-demo"
-        class="bg-[#D9653B] text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-[#C25630] transition-all duration-300 shadow-md shadow-orange-500/20"
+        class="bg-brand-orange text-white px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-brand-orange-hover hover:-translate-y-0.5 transition-all duration-300 shadow-md shadow-brand-orange/25"
       >
         Solicitar Demo
       </a>
+
+      <!-- Botão Mobile -->
+      <button
+        type="button"
+        (click)="toggleMenu()"
+        aria-label="Abrir menu"
+        class="md:hidden p-2 rounded-lg text-brand-dark hover:bg-brand-card transition-colors"
+      >
+        <svg
+          *ngIf="!menuOpen"
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+        <svg
+          *ngIf="menuOpen"
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
     </div>
+  </div>
+
+  <!-- MENU MOBILE DROPDOWN -->
+  <div
+    *ngIf="menuOpen"
+    class="md:hidden bg-brand-bg border-t border-brand-dark/10 px-6 py-5 space-y-4 shadow-lg"
+  >
+    <a
+      href="#funcionalidades"
+      (click)="closeMenu()"
+      class="block text-base font-medium text-brand-dark hover:text-brand-orange transition-colors"
+    >
+      Funcionalidades
+    </a>
+    <a
+      href="#como-funciona"
+      (click)="closeMenu()"
+      class="block text-base font-medium text-brand-dark hover:text-brand-orange transition-colors"
+    >
+      Como Funciona
+    </a>
+    <a
+      href="#precos"
+      (click)="closeMenu()"
+      class="block text-base font-medium text-brand-dark hover:text-brand-orange transition-colors"
+    >
+      Preços
+    </a>
+    <a
+      href="#sobre"
+      (click)="closeMenu()"
+      class="block text-base font-medium text-brand-dark hover:text-brand-orange transition-colors"
+    >
+      Sobre
+    </a>
   </div>
 </nav>
